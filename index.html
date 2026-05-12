@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>音乐宠物练琴养成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ========== 首页 ========== -->
+        <div class="page active" id="page-home">
+            <header class="header">
+                <h1>🎵 音乐宠物练琴养成器 🎵</h1>
+                <p class="subtitle">认真练琴，和小宠物一起成长吧！</p>
+            </header>
+
+            <!-- 宠物展示区 -->
+            <section class="card pet-display-card" id="petDisplayCard">
+                <div class="pet-bg-layer" id="petBgLayer"></div>
+                <div class="pet-stage-floor" id="petStageFloor"></div>
+                <div class="pet-spotlight" id="petSpotlight"></div>
+                <div class="pet-stage">
+                    <!-- 蛋宝宝 1-3级 -->
+                    <div class="pet-form" id="formEgg">
+                        <div class="pet-scene">
+                            <div class="pet-emoji">🥚🎵</div>
+                        </div>
+                    </div>
+                    <!-- 小鸡 4-7级 -->
+                    <div class="pet-form" id="formChick" style="display:none;">
+                        <div class="pet-scene">
+                            <div class="pet-emoji">🐥🎶</div>
+                        </div>
+                    </div>
+                    <!-- 大鸡 8级+ -->
+                    <div class="pet-form" id="formBigChick" style="display:none;">
+                        <div class="pet-scene">
+                            <div class="pet-emoji">🐔🎹</div>
+                        </div>
+                    </div>
+                    <div class="pet-info">
+                        <div class="pet-name" id="petFormName">音乐蛋宝宝</div>
+                        <div class="pet-level-tag" id="petLevelTag">Lv.1 · 音乐蛋宝宝</div>
+                        <div class="pet-outfit" id="petOutfit">
+                            <div class="outfit-title">🎀 当前装扮</div>
+                            <div class="outfit-tags" id="outfitTags">
+                                <span class="outfit-empty">还没有装备装饰哦～</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 核心属性 -->
+            <section class="card compact-card">
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-label">等级</div>
+                        <div class="stat-num" id="level">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-label">经验</div>
+                        <div class="stat-num" id="exp">0 <span class="stat-unit">EXP</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🍞</div>
+                        <div class="stat-label">饱腹度</div>
+                        <div class="stat-num" id="fullness">80 <span class="stat-unit">/100</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">😊</div>
+                        <div class="stat-label">心情</div>
+                        <div class="stat-num" id="mood">80 <span class="stat-unit">/100</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🪙</div>
+                        <div class="stat-label">金币</div>
+                        <div class="stat-num" id="coins">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-label">升级还需</div>
+                        <div class="stat-num" id="nextLevelExp">100 <span class="stat-unit">EXP</span></div>
+                    </div>
+                </div>
+                <div class="stat-bars">
+                    <div class="sbar">
+                        <div class="sbar-label"><span>🍞 饱腹度</span><span id="fullness">80</span><span class="stat-unit">%</span></div>
+                        <div class="sbar-track"><div class="sbar-fill fullness-fill" id="fullnessBar" style="width:80%"></div></div>
+                    </div>
+                    <div class="sbar">
+                        <div class="sbar-label"><span>😊 心情值</span><span id="mood">80</span><span class="stat-unit">%</span></div>
+                        <div class="sbar-track"><div class="sbar-fill mood-fill" id="moodBar" style="width:80%"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 今日目标 + 快速练琴 -->
+            <section class="card compact-card">
+                <div class="daily-mini">
+                    <span>🎯 今日目标：<strong id="dailyTarget">40</strong> 分钟</span>
+                    <span>已完成：<strong id="dailyDone">0</strong> 分钟</span>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar" id="dailyProgressBar" style="width:0%"></div></div>
+                <div class="daily-mini-status" id="dailyMissionStatus">💪 继续加油练琴吧！</div>
+                <button class="btn btn-primary btn-large btn-full" id="homeStartBtn">🎯 开始练琴</button>
+            </section>
+
+            <!-- 互动 -->
+            <section class="card compact-card">
+                <div class="interaction-buttons">
+                    <button class="btn btn-feed" id="feedBtn">🍞 喂食（10🪙）</button>
+                    <button class="btn btn-play" id="playBtn">🎾 玩耍</button>
+                </div>
+                <div class="interaction-feedback" id="interactionFeedback"></div>
+            </section>
+
+            <!-- 重置 -->
+            <div class="reset-section"><button class="btn btn-danger" id="resetBtn">🗑️ 重置数据</button></div>
+        </div>
+
+        <!-- ========== 练琴页 ========== -->
+        <div class="page" id="page-practice">
+            <header class="header"><h1>🎹 练琴检测</h1><p class="subtitle">开始练琴，让宠物成长吧！</p></header>
+            <section class="card">
+                <div class="practice-controls">
+                    <button class="btn btn-primary btn-large" id="startBtn2">🎯 开始练琴</button>
+                    <button class="btn btn-secondary btn-large" id="stopBtn2" disabled>🛑 结束练琴</button>
+                </div>
+                <div class="practice-stats" id="practiceStats" style="display:none;">
+                    <div class="practice-row"><span>⏱ 本次总时长</span><span id="sessionTotalTime">00:00</span></div>
+                    <div class="practice-row"><span>✅ 有效练琴时长</span><span id="sessionValidTime">00:00</span></div>
+                    <div class="practice-row"><span>🔊 当前音量</span><span id="currentVolume">0</span></div>
+                    <div class="practice-row"><span>🎵 钢琴认真度</span><span id="pianoFocusScore">0</span></div>
+                    <div class="practice-row"><span>📊 近5秒平均认真度</span><span id="avgFocus5s">0</span></div>
+                    <div class="practice-row"><span>💬 当前状态</span><span id="practiceStatus">准备中...</span></div>
+                </div>
+                <div class="practice-reminder" id="practiceReminder" style="display:none;">🐣 宠物在等你认真练琴哦～</div>
+                <div class="voice-toggle"><label><input type="checkbox" id="voiceReminderToggle"> 开启语音提醒</label></div>
+                <details class="tech-details">
+                    <summary>⚙️ 检测说明 & 灵敏度设置</summary>
+                    <div class="sensitivity-row">
+                        <div class="sensitivity-options">
+                            <label class="sensitivity-option"><input type="radio" name="sensitivity" value="loose"> 宽松</label>
+                            <label class="sensitivity-option"><input type="radio" name="sensitivity" value="standard" checked> 标准</label>
+                            <label class="sensitivity-option"><input type="radio" name="sensitivity" value="strict"> 严格</label>
+                        </div>
+                    </div>
+                    <div class="tech-note">⚠️ 本功能基于音量、频率质心和频谱平坦度估算钢琴练习状态，可减少部分环境噪音误判，但不等同于专业音频识别模型。检测结果会受到麦克风、环境噪音和设备距离影响。</div>
+                </details>
+            </section>
+        </div>
+
+        <!-- ========== 任务页 ========== -->
+        <div class="page" id="page-missions">
+            <header class="header"><h1>🌟 任务中心</h1><p class="subtitle">完成每日任务和支线任务，获得额外奖励！</p></header>
+            <section class="card">
+                <h2>📋 今日主线任务</h2>
+                <div class="mission-info">
+                    <div class="mission-target">🎯 今日目标：<strong id="dailyTarget2">40</strong> 分钟</div>
+                    <div class="mission-progress"><span>已完成：<strong id="dailyDone2">0</strong> 分钟</span>
+                        <div class="progress-bar-container"><div class="progress-bar" id="dailyProgressBar2" style="width:0%"></div></div>
+                    </div>
+                    <div class="mission-status" id="dailyMissionStatus2">💪 继续加油练琴吧！</div>
+                </div>
+            </section>
+            <section class="card">
+                <h2>🌟 支线任务</h2>
+                <div class="side-missions" id="sideMissions"></div>
+            </section>
+        </div>
+
+        <!-- ========== 商店页 ========== -->
+        <div class="page" id="page-shop">
+            <header class="header"><h1>🛍️ 宠物商店</h1><p class="subtitle">用金币购买装饰品，装扮你的宠物！</p></header>
+            <section class="card">
+                <div class="shop-coins-display"><span class="coins-value" id="shopCoins">0</span><span class="coins-label">🪙</span></div>
+                <div class="shop-items" id="shopItems"></div>
+            </section>
+        </div>
+
+        <!-- ========== 记录页 ========== -->
+        <div class="page" id="page-records">
+            <header class="header"><h1>📝 练琴记录</h1><p class="subtitle">查看你的练琴统计和记录</p></header>
+            <section class="card">
+                <div class="stats-summary">
+                    <span>📅 总练琴天数：<strong id="totalDays">0</strong></span>
+                    <span>⏰ 总有效小时：<strong id="totalHours">0</strong></span>
+                    <span>🔥 连续打卡：<strong id="streakDays">0</strong> 天</span>
+                </div>
+                <div class="records-list" id="recordsList"><p class="empty-hint">还没有练琴记录，快去练琴吧！🎹</p></div>
+            </section>
+            <section class="card">
+                <details class="tech-details">
+                    <summary>📖 使用说明</summary>
+                    <div class="help-content">
+                        <p>🎯 <strong>练琴赚金币：</strong>点击"开始练琴"，认真练琴可获得经验和金币！</p>
+                        <p>🍞 <strong>喂食宠物：</strong>消耗 10 金币，增加饱腹度。</p>
+                        <p>🎾 <strong>陪宠物玩耍：</strong>增加心情值，消耗少量饱腹度。</p>
+                        <p>🌟 <strong>支线任务：</strong>领取任务，练琴达标后可领取额外金币奖励！</p>
+                        <p>🛍️ <strong>商店装饰：</strong>用金币购买装饰品，装扮你的宠物！</p>
+                        <p>📅 <strong>每日目标：</strong>每天练琴 40 分钟，完成主线任务领取额外奖励！</p>
+                        <p>💡 <strong>数据保存：</strong>所有数据保存在浏览器中，清除浏览器数据会丢失进度哦。</p>
+                    </div>
+                </details>
+            </section>
+        </div>
+
+        <!-- ========== 调试页 ========== -->
+        <div class="page" id="page-debug">
+            <header class="header"><h1>🔧 调试面板</h1><p class="subtitle">查看实时检测数据和测试功能</p></header>
+            <section class="card">
+                <div class="debug-header" id="debugToggle"><h2>📊 实时检测数据</h2><span class="debug-arrow" id="debugArrow">▶</span></div>
+                <div class="debug-content" id="debugContent" style="display:flex;">
+                    <div class="debug-row"><span>🔊 当前音量</span><span id="debugVolume">0</span></div>
+                    <div class="debug-row"><span>📊 频率质心</span><span id="debugCentroid">0 Hz</span></div>
+                    <div class="debug-row"><span>📉 频谱平坦度</span><span id="debugFlatness">0.00</span></div>
+                    <div class="debug-row"><span>🎵 钢琴认真度</span><span id="debugFocus">0</span></div>
+                    <div class="debug-row"><span>📊 近5秒平均认真度</span><span id="debugAvgFocus5s">0</span></div>
+                    <div class="debug-row"><span>📦 滑动窗口帧数</span><span id="debugFrameCount">0</span></div>
+                    <div class="debug-row"><span>📊 活动帧比例</span><span id="debugActivityRatio">0%</span></div>
+                    <div class="debug-row"><span>⏱ 上次有效检测</span><span id="debugLastValidTime">从未检测到</span></div>
+                    <div class="debug-row"><span>🔔 上次提醒时间</span><span id="debugLastReminderTime">从未提醒</span></div>
+                    <div class="debug-row"><span>🎛️ 灵敏度模式</span><span id="debugSensitivity">标准</span></div>
+                    <div class="debug-row"><span>⏸️ 保持期内</span><span id="debugInHold">❌ 否</span></div>
+                    <div class="debug-row"><span>✅ 正在计数</span><span id="debugCounting">❌ 否</span></div>
+                    <div class="debug-row"><span>💬 当前状态</span><span id="debugStatus">-</span></div>
+                    <div class="debug-row"><span>⏱ 总秒数</span><span id="debugTotalSec">0</span></div>
+                    <div class="debug-row"><span>✅ 有效秒数</span><span id="debugValidSec">0</span></div>
+                    <div class="debug-row"><span>😴 不活跃秒数</span><span id="debugInactiveSec">0</span></div>
+                    <div class="debug-row"><span>📊 会话平均认真度</span><span id="debugAvgFocus">0</span></div>
+                    <div class="debug-row"><span>🪙 金币</span><span id="debugCoins">0</span></div>
+                    <div class="debug-row"><span>🛍️ 已购买</span><span id="debugPurchased">0</span></div>
+                    <div class="debug-row"><span>🎀 已装备</span><span id="debugEquipped">0</span></div>
+                </div>
+            </section>
+            <section class="card">
+                <h2>🧪 测试功能</h2>
+                <div class="debug-actions">
+                    <button class="btn btn-buy" id="testCoinsBtn">💰 +100 金币</button>
+                    <button class="btn btn-primary" id="testExp100Btn">📈 +100 EXP</button>
+                    <button class="btn btn-primary" id="testExp500Btn">📈 +500 EXP</button>
+                </div>
+            </section>
+            <section class="card">
+                <details class="tech-details">
+                    <summary>🔍 按钮测试面板</summary>
+                    <div id="buttonTestPanel"></div>
+                </details>
+            </section>
+            <section class="card" style="background:rgba(255,200,200,0.2);border-color:#ffb5b5;">
+                <h2>⚠️ 系统错误</h2>
+                <div id="errorDisplay" style="display:none;font-size:12px;color:#c05050;padding:8px;background:rgba(255,200,200,0.3);border-radius:8px;"></div>
+                <p style="font-size:11px;color:#b0a090;">如果按钮没有反应，请查看上方错误信息。</p>
+            </section>
+        </div>
+
+        <footer class="footer"><p>🎵 音乐宠物练琴养成器 🎵 — 让练琴变得更有趣！</p></footer>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span><span class="nav-label">首页</span></button>
+            <button class="nav-item" data-page="practice"><span class="nav-icon">🎹</span><span class="nav-label">练琴</span></button>
+            <button class="nav-item" data-page="missions"><span class="nav-icon">🌟</span><span class="nav-label">任务</span></button>
+            <button class="nav-item" data-page="shop"><span class="nav-icon">🛍️</span><span class="nav-label">商店</span></button>
+            <button class="nav-item" data-page="records"><span class="nav-icon">📝</span><span class="nav-label">记录</span></button>
+            <button class="nav-item" data-page="debug"><span class="nav-icon">🔧</span><span class="nav-label">调试</span></button>
+        </div>
+    </nav>
+
+    <!-- 总结弹窗 -->
+    <div class="modal-overlay" id="summaryModal" style="display:none;">
+        <div class="modal-content"><h2>🎉 练琴总结</h2><div class="modal-body" id="summaryBody"></div><button class="btn btn-primary" id="closeSummaryBtn">👍 知道了</button></div>
+    </div>
+    <!-- 升级弹窗 -->
+    <div class="modal-overlay" id="levelUpModal" style="display:none;">
+        <div class="modal-content"><h2>🎊 恭喜！宠物升级啦！</h2><div class="modal-body" id="levelUpBody"></div><button class="btn btn-primary" id="closeLevelUpBtn">🎉 太棒了！</button></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
